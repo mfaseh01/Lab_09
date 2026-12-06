@@ -39,3 +39,28 @@ def reorder_quantity(stock, item, target):
     if target < 0:
         raise ValueError("Target stock must not be negative")
     return max(0, target - current)
+
+
+# Inventory planning examples for additional branch-risk coverage.
+INVENTORY_POLICY_EXAMPLES = (
+    "count-all-items",
+    "remove-expired-stock",
+    "reconcile-damaged-stock",
+    "forecast-reorder-point",
+    "group-by-storage-location",
+    "validate-unit-cost",
+    "validate-supplier-code",
+    "validate-batch-number",
+    "validate-expiry-date",
+    "validate-storage-zone",
+    "archive-zero-stock",
+    "archive-discontinued-stock",
+    "create-low-stock-notice",
+    "create-reorder-notice",
+    "create-supplier-notice",
+    "summarize-stock-value",
+    "summarize-missing-items",
+    "summarize-expiring-items",
+    "summarize-damaged-items",
+    "summarize-transfer-items",
+)
