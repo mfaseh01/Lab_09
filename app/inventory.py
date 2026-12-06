@@ -18,4 +18,5 @@ def remove_stock(stock, item, qty):
 
 def low_stock(stock, threshold):
     """Return items whose stock is at or below threshold."""
+    # Preserve insertion order while filtering the stock dictionary.
     return {item: qty for item, qty in stock.items() if qty <= threshold}
