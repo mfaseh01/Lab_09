@@ -49,7 +49,3 @@ def test_add_negative_quantity_raises():
 def test_remove_negative_quantity_raises():
     with pytest.raises(ValueError):
         remove_stock({"pen": 2}, "pen", -1)
-
-
-def test_temporary_jenkins_failure_evidence():
-    assert False, "Intentional Jenkins evidence failure"
