@@ -34,3 +34,18 @@ def test_remove_missing_item_raises():
 def test_low_stock():
     stock = {"pen": 2, "book": 10, "eraser": 0}
     assert low_stock(stock, 2) == {"pen": 2, "eraser": 0}
+
+
+def test_remove_to_zero_keeps_item():
+    stock = {"pen": 2}
+    assert remove_stock(stock, "pen", 2) == {"pen": 0}
+
+
+def test_add_negative_quantity_raises():
+    with pytest.raises(ValueError):
+        add_stock({"pen": 2}, "pen", -1)
+
+
+def test_remove_negative_quantity_raises():
+    with pytest.raises(ValueError):
+        remove_stock({"pen": 2}, "pen", -1)
