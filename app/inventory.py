@@ -19,3 +19,23 @@ def remove_stock(stock, item, qty):
 def low_stock(stock, threshold):
     """Return items whose stock is at or below threshold."""
     return {item: qty for item, qty in stock.items() if qty <= threshold}
+
+
+def restock_report(stock):
+    """Return a detailed restock report for inventory planning."""
+    report = []
+    for item, qty in stock.items():
+        report.append({
+            "item": item,
+            "quantity": qty,
+            "status": "low" if qty < 5 else "healthy",
+        })
+    return report
+
+
+def reorder_quantity(stock, item, target):
+    """Calculate the quantity needed to reach a target stock level."""
+    current = stock.get(item, 0)
+    if target < 0:
+        raise ValueError("Target stock must not be negative")
+    return max(0, target - current)
